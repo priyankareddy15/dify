@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from typing import Optional
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from core.app.app_config.features.file_upload.manager import FileUploadConfigManager
 from core.file import file_manager
@@ -16,8 +17,8 @@ from core.model_runtime.entities import (
 )
 from core.model_runtime.entities.message_entities import PromptMessageContentUnionTypes
 from core.prompt.utils.extract_thread_messages import extract_thread_messages
+from extensions.ext_database import db
 from factories import file_factory
-from models.engine import Session
 from models.model import AppMode, Conversation, Message, MessageFile
 from models.workflow import Workflow, WorkflowRun
 
@@ -39,7 +40,7 @@ class TokenBufferMemory:
         :param max_token_limit: max token limit
         :param message_limit: message limit
         """
-        with Session() as session:
+        with Session(db.engine) as session:
             app_record = self.conversation.app
 
             # fetch limited messages, and return reversed

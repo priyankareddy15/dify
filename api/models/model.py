@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from flask import request
 from flask_login import UserMixin
 from sqlalchemy import Float, Index, PrimaryKeyConstraint, String, func, text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from configs import dify_config
 from constants import DEFAULT_FILE_NUMBER_LIMITS
@@ -22,7 +22,7 @@ from libs.helper import generate_string
 
 from .account import Account, Tenant
 from .base import Base
-from .engine import Session, db
+from .engine import db
 from .enums import CreatorUserRole
 from .provider_ids import GenericProviderID
 from .types import StringUUID
@@ -209,7 +209,7 @@ class App(Base):
         if not api_provider_ids and not builtin_provider_ids:
             return []
 
-        with Session() as session:
+        with Session(db.engine) as session:
             if api_provider_ids:
                 existing_api_providers = [
                     api_provider.id
@@ -828,7 +828,7 @@ class Conversation(Base):
 
     @property
     def app(self):
-        with Session(expire_on_commit=False) as session:
+        with Session(db.engine, expire_on_commit=False) as session:
             return session.query(App).where(App.id == self.app_id).first()
 
     @property

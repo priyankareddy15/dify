@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from typing import Optional, cast
 
 from sqlalchemy import select, update
+from sqlalchemy.orm import Session
 
 from configs import dify_config
 from core.app.entities.app_invoke_entities import ModelConfigWithCredentialsEntity
@@ -18,7 +19,7 @@ from core.variables.segments import ArrayAnySegment, ArrayFileSegment, FileSegme
 from core.workflow.entities import VariablePool
 from core.workflow.enums import SystemVariableKey
 from core.workflow.nodes.llm.entities import ModelConfig
-from models.engine import Session
+from extensions.ext_database import db
 from models.model import Conversation
 from models.provider import Provider, ProviderType
 from models.provider_ids import ModelProviderID
@@ -96,7 +97,7 @@ def fetch_memory(
         return None
     conversation_id = conversation_id_variable.value
 
-    with Session(expire_on_commit=False) as session:
+    with Session(db.engine, expire_on_commit=False) as session:
         stmt = select(Conversation).where(Conversation.app_id == app_id, Conversation.id == conversation_id)
         conversation = session.scalar(stmt)
         if not conversation:
@@ -135,7 +136,7 @@ def deduct_llm_quota(tenant_id: str, model_instance: ModelInstance, usage: LLMUs
             used_quota = 1
 
     if used_quota is not None and system_configuration.current_quota_type is not None:
-        with Session() as session:
+        with Session(db.engine) as session:
             stmt = (
                 update(Provider)
                 .where(
