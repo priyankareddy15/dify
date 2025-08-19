@@ -76,10 +76,9 @@ def test_execute_code(setup_code_executor_mock):
 
     node = TemplateTransformNode(
         id=str(uuid.uuid4()),
-        graph_init_params=init_params,
-        graph=graph,
-        graph_runtime_state=graph_runtime_state,
         config=config,
+        graph_init_params=init_params,
+        graph_runtime_state=graph_runtime_state,
     )
     node.init_node_data(config.get("data", {}))
 

@@ -76,10 +76,9 @@ def init_llm_node(config: dict) -> LLMNode:
 
     node = LLMNode(
         id=str(uuid.uuid4()),
-        graph_init_params=init_params,
-        graph=graph,
-        graph_runtime_state=graph_runtime_state,
         config=config,
+        graph_init_params=init_params,
+        graph_runtime_state=graph_runtime_state,
     )
 
     # Initialize node data
