@@ -689,10 +689,9 @@ def test_nested_object_variable_selector(setup_http_mock):
 
     node = HttpRequestNode(
         id=str(uuid.uuid4()),
-        graph_init_params=init_params,
-        graph=graph,
-        graph_runtime_state=graph_runtime_state,
         config=graph_config["nodes"][1],
+        graph_init_params=init_params,
+        graph_runtime_state=graph_runtime_state,
     )
 
     # Initialize node data

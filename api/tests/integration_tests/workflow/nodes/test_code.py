@@ -120,7 +120,7 @@ def test_execute_code(setup_code_executor_mock):
     assert result.status == WorkflowNodeExecutionStatus.SUCCEEDED
     assert result.outputs is not None
     assert result.outputs["result"] == 3
-    assert result.error is None
+    assert result.error == ""
 
 
 @pytest.mark.parametrize("setup_code_executor_mock", [["none"]], indirect=True)
